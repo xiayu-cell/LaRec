@@ -106,19 +106,19 @@ class NoiseGRPORecTrainer(GRPOTrainer):
         hidden_size = self.model.config.hidden_size
         
         # 生成噪声 [B*G, Hidden]
-        noise = torch.randn(
-            (batch_size, hidden_size), device=device, dtype=self.model.dtype
-        ).mul(1.5) # 你的噪声系数
+        # noise = torch.randn(
+        #     (batch_size, hidden_size), device=device, dtype=self.model.dtype
+        # ).mul(1.5) # 你的噪声系数
         
-        # Anchor
-        noise = noise.view(batch_size//G, G, hidden_size)
-        noise[:, 0, :] = 0.0
-        noise = noise.view(batch_size, hidden_size)
+        # # Anchor
+        # noise = noise.view(batch_size//G, G, hidden_size)
+        # noise[:, 0, :] = 0.0
+        # noise = noise.view(batch_size, hidden_size)
 
-        # noise = self.guide_manager.get_guide_distribution(
-        #     user_ids, 
-        #     sigma=1.5
-        # ).to(device)
+        noise = self.guide_manager.get_guide_distribution(
+            user_ids, 
+            sigma=1.5
+        ).to(device)
         
         # 4. 【第一阶段】生成 Thought Embeddings (With Noise)
         # 必须使用 no_grad，这是采样阶段

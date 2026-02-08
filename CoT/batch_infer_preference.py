@@ -11,7 +11,7 @@ from transformers import AutoTokenizer
 FILE_PATH = '/mnt/tidal-sh01/usr/xiayu6/xiayu/LaRec/data/valid/Musical_Instruments_5_2015-1-2018-11.csv'
 CATEGORY_JSON_PATH = '/mnt/tidal-sh01/usr/xiayu6/xiayu/LaRec/data/info/Musical_Instruments_item_detailed_5_2015-1-2018-11.json'  # 请替换为实际路径
 OUTPUT_PATH = '/mnt/tidal-sh01/usr/xiayu6/xiayu/LaRec/CoT/cots/valid/Musical_Instruments.jsonl'
-MODEL_PATH = '/mnt/tidal-sh01/usr/xiayu6/xiayu/checkpoint/Qwen_2_5_7B_Instruct'
+MODEL_PATH = '/mnt/tidal-sh01/usr/xiayu6/xiayu/checkpoint/Qwen_2_5_72B_Instruct'
 GPUS = 8
 short_qwen_prompt = "You are a helpful assistant. You will provide very concise and helpful response."
 
